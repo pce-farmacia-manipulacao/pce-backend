@@ -8,5 +8,6 @@ router.use(authMiddleware);
 
 // Rota: GET /api/orders/history
 router.get('/history', orderController.getHistory);
+router.post('/:orderId/repeat', orderController.repeatOrder);
 
 module.exports = router;

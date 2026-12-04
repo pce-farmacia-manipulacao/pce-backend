@@ -4,7 +4,8 @@ const cors = require('cors');
 
 // IMPORTAÇÕES DAS ROTAS
 const authRoutes = require('./routes/authRoutes');
-const orderRoutes = require('./routes/orderRoutes'); // <-- ESTA LINHA ESTAVA FALTANDO
+const orderRoutes = require('./routes/orderRoutes'); 
+const couponRoutes = require('./routes/couponRoutes');
 
 const app = express();
 
@@ -13,7 +14,8 @@ app.use(express.json());
 
 // USO DAS ROTAS
 app.use('/api/auth', authRoutes);
-app.use('/api/orders', orderRoutes); // <-- ESTA LINHA VOCÊ JÁ TINHA COLOCADO
+app.use('/api/orders', orderRoutes);
+app.use('/api/coupons', couponRoutes);
 
 app.get('/', (req, res) => {
   res.json({ message: 'API da Homeofórmula rodando com sucesso!' });

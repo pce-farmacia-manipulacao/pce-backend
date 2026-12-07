@@ -26,6 +26,19 @@ async function main() {
       lgpdConsent: true,
     },
   });
+  
+  // Cria o Usuário Farmacêutico
+  const farmaceutico = await prisma.user.create({
+    data: {
+      name: 'Farmacêutico Teste',
+      email: 'farma@teste.com',
+      password: passwordHash, // Usa a mesma senha criptografada 'senha123'
+      role: 'FARMACEUTICO',
+      lgpdConsent: true,
+    },
+  });
+  console.log('Usuário Farmacêutico criado:', farmaceutico.email);
+
 
   console.log('Criando receita inválida (para testar o RF04)...');
   // 3. Cria uma Receita Inválida

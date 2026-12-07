@@ -9,5 +9,8 @@ router.use(authMiddleware);
 // Rota: GET /api/orders/history
 router.get('/history', orderController.getHistory);
 router.post('/:orderId/repeat', orderController.repeatOrder);
+// Rotas: Farmacêutico:
+router.get('/all', orderController.getAllOrders);
+router.patch('/:orderId/status', orderController.updateOrderStatus); 
 
 module.exports = router;
